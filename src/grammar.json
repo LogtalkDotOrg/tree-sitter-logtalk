@@ -2481,6 +2481,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "scope_directive_resource"
+        },
+        {
+          "type": "SYMBOL",
           "name": "scope_directive_resource_sequence"
         },
         {
@@ -2510,6 +2514,10 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "STRING",
+          "value": "("
+        },
+        {
           "type": "SYMBOL",
           "name": "scope_directive_resource"
         },
@@ -2528,6 +2536,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -2540,7 +2552,23 @@
         },
         {
           "type": "SYMBOL",
-          "name": "scope_directive_resource_sequence"
+          "name": "scope_directive_resource"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "scope_directive_resource"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",
@@ -2551,6 +2579,10 @@
     "predicate_indicator_term": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "predicate_indicator"
+        },
         {
           "type": "SYMBOL",
           "name": "predicate_indicator_sequence"
@@ -2564,6 +2596,10 @@
     "predicate_indicator_sequence": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
         {
           "type": "SYMBOL",
           "name": "predicate_indicator"
@@ -2583,6 +2619,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -2595,7 +2635,23 @@
         },
         {
           "type": "SYMBOL",
-          "name": "predicate_indicator_sequence"
+          "name": "predicate_indicator"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "predicate_indicator"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",
@@ -2663,6 +2719,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "synchronized_directive_resource"
+        },
+        {
+          "type": "SYMBOL",
           "name": "synchronized_directive_resource_sequence"
         },
         {
@@ -2688,6 +2748,10 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "STRING",
+          "value": "("
+        },
+        {
           "type": "SYMBOL",
           "name": "synchronized_directive_resource"
         },
@@ -2706,6 +2770,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -2718,7 +2786,23 @@
         },
         {
           "type": "SYMBOL",
-          "name": "synchronized_directive_resource_sequence"
+          "name": "synchronized_directive_resource"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "synchronized_directive_resource"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",
@@ -2857,6 +2941,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "qualified_directive_resource"
+        },
+        {
+          "type": "SYMBOL",
           "name": "qualified_directive_resource_sequence"
         },
         {
@@ -2868,6 +2956,10 @@
     "qualified_directive_resource_sequence": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
         {
           "type": "SYMBOL",
           "name": "qualified_directive_resource"
@@ -2887,6 +2979,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -2899,7 +2995,23 @@
         },
         {
           "type": "SYMBOL",
-          "name": "qualified_directive_resource_sequence"
+          "name": "qualified_directive_resource"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "qualified_directive_resource"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",
@@ -3054,6 +3166,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "coinductive_predicate_template"
+        },
+        {
+          "type": "SYMBOL",
           "name": "coinductive_predicate_template_sequence"
         },
         {
@@ -3065,6 +3181,10 @@
     "coinductive_predicate_template_sequence": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
         {
           "type": "SYMBOL",
           "name": "coinductive_predicate_template"
@@ -3084,6 +3204,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -3096,7 +3220,23 @@
         },
         {
           "type": "SYMBOL",
-          "name": "coinductive_predicate_template_sequence"
+          "name": "coinductive_predicate_template"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "coinductive_predicate_template"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",
@@ -3499,53 +3639,15 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "meta_predicate_template"
+        },
+        {
+          "type": "SYMBOL",
           "name": "meta_predicate_template_sequence"
         },
         {
           "type": "SYMBOL",
           "name": "meta_predicate_template_list"
-        }
-      ]
-    },
-    "meta_predicate_template_sequence": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "meta_predicate_template"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "SYMBOL",
-                "name": "meta_predicate_template"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "meta_predicate_template_list": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "["
-        },
-        {
-          "type": "SYMBOL",
-          "name": "meta_predicate_template_sequence"
-        },
-        {
-          "type": "STRING",
-          "value": "]"
         }
       ]
     },
@@ -3659,6 +3761,72 @@
               "value": ")"
             }
           ]
+        }
+      ]
+    },
+    "meta_predicate_template_sequence": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "meta_predicate_template"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "meta_predicate_template"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "meta_predicate_template_list": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "SYMBOL",
+          "name": "meta_predicate_template"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "meta_predicate_template"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "]"
         }
       ]
     },

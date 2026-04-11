@@ -490,11 +490,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
-          "type": "coinductive_predicate_template_sequence",
+          "type": "coinductive_predicate_template",
           "named": true
         }
       ]
@@ -523,6 +523,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "coinductive_predicate_template",
+          "named": true
+        },
         {
           "type": "coinductive_predicate_template_list",
           "named": true
@@ -1656,11 +1660,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
-          "type": "meta_predicate_template_sequence",
+          "type": "meta_predicate_template",
           "named": true
         }
       ]
@@ -1689,6 +1693,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "meta_predicate_template",
+          "named": true
+        },
         {
           "type": "meta_predicate_template_list",
           "named": true
@@ -2527,11 +2535,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
-          "type": "predicate_indicator_sequence",
+          "type": "predicate_indicator",
           "named": true
         }
       ]
@@ -2560,6 +2568,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "predicate_indicator",
+          "named": true
+        },
         {
           "type": "predicate_indicator_list",
           "named": true
@@ -2844,11 +2856,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
-          "type": "qualified_directive_resource_sequence",
+          "type": "qualified_directive_resource",
           "named": true
         }
       ]
@@ -2877,6 +2889,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "qualified_directive_resource",
+          "named": true
+        },
         {
           "type": "qualified_directive_resource_list",
           "named": true
@@ -2941,11 +2957,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
-          "type": "scope_directive_resource_sequence",
+          "type": "scope_directive_resource",
           "named": true
         }
       ]
@@ -2974,6 +2990,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "scope_directive_resource",
+          "named": true
+        },
         {
           "type": "scope_directive_resource_list",
           "named": true
@@ -3198,11 +3218,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
-          "type": "synchronized_directive_resource_sequence",
+          "type": "synchronized_directive_resource",
           "named": true
         }
       ]
@@ -3231,6 +3251,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "synchronized_directive_resource",
+          "named": true
+        },
         {
           "type": "synchronized_directive_resource_list",
           "named": true

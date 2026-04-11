@@ -271,6 +271,7 @@ Protocol definition
 
 :- public(get/1).
 :- public(set/2).
+:- public((get/1, set/2)).
 
 :- end_protocol.
 
@@ -286,18 +287,33 @@ Protocol definition
         (predicate_directive
           (scope_directive
             (scope_directive_resource_term
+              (scope_directive_resource
+                (predicate_indicator
+                  (atom
+                    (atom_token))
+                  (number
+                    (integer))))))))
+      (protocol_directive
+        (predicate_directive
+          (scope_directive
+            (scope_directive_resource_term
+              (scope_directive_resource
+                (predicate_indicator
+                  (atom
+                    (atom_token))
+                  (number
+                    (integer))))))))
+      (protocol_directive
+        (predicate_directive
+          (scope_directive
+            (scope_directive_resource_term
               (scope_directive_resource_sequence
                 (scope_directive_resource
                   (predicate_indicator
                     (atom
                       (atom_token))
                     (number
-                      (integer)))))))))
-      (protocol_directive
-        (predicate_directive
-          (scope_directive
-            (scope_directive_resource_term
-              (scope_directive_resource_sequence
+                      (integer))))
                 (scope_directive_resource
                   (predicate_indicator
                     (atom
@@ -361,7 +377,10 @@ Directives
 
 :- dynamic(state/1).
 :- multifile(hook/1).
+:- dynamic((state/1, cache/1)).
 :- meta_predicate(call_with(0, 0)).
+:- meta_predicate((foo(0))).
+:- meta_predicate((foo(0), bar(0))).
 
 :- initialization(setup).
 
@@ -386,7 +405,33 @@ Directives
         (predicate_directive
           (dynamic_directive
             (qualified_directive_resource_term
+              (qualified_directive_resource
+                (predicate_indicator
+                  (atom
+                    (atom_token))
+                  (number
+                    (integer))))))))
+      (object_directive
+        (predicate_directive
+          (multifile_directive
+            (qualified_directive_resource_term
+              (qualified_directive_resource
+                (predicate_indicator
+                  (atom
+                    (atom_token))
+                  (number
+                    (integer))))))))
+      (object_directive
+        (predicate_directive
+          (dynamic_directive
+            (qualified_directive_resource_term
               (qualified_directive_resource_sequence
+                (qualified_directive_resource
+                  (predicate_indicator
+                    (atom
+                      (atom_token))
+                    (number
+                      (integer))))
                 (qualified_directive_resource
                   (predicate_indicator
                     (atom
@@ -395,14 +440,17 @@ Directives
                       (integer)))))))))
       (object_directive
         (predicate_directive
-          (multifile_directive
-            (qualified_directive_resource_term
-              (qualified_directive_resource_sequence
-                (qualified_directive_resource
-                  (predicate_indicator
-                    (atom
-                      (atom_token))
-                    (number
+          (meta_predicate_directive
+            (meta_predicate_template_term
+              (meta_predicate_template
+                (atom
+                  (atom_token))
+                (meta_predicate_specifiers
+                  (meta_predicate_specifier
+                    (non_negative_integer
+                      (integer)))
+                  (meta_predicate_specifier
+                    (non_negative_integer
                       (integer)))))))))
       (object_directive
         (predicate_directive
@@ -415,7 +463,23 @@ Directives
                   (meta_predicate_specifiers
                     (meta_predicate_specifier
                       (non_negative_integer
-                        (integer)))
+                        (integer))))))))))
+      (object_directive
+        (predicate_directive
+          (meta_predicate_directive
+            (meta_predicate_template_term
+              (meta_predicate_template_sequence
+                (meta_predicate_template
+                  (atom
+                    (atom_token))
+                  (meta_predicate_specifiers
+                    (meta_predicate_specifier
+                      (non_negative_integer
+                        (integer)))))
+                (meta_predicate_template
+                  (atom
+                    (atom_token))
+                  (meta_predicate_specifiers
                     (meta_predicate_specifier
                       (non_negative_integer
                         (integer))))))))))
@@ -523,13 +587,12 @@ Protocol with scoped extends
         (predicate_directive
           (scope_directive
             (scope_directive_resource_term
-              (scope_directive_resource_sequence
-                (scope_directive_resource
-                  (predicate_indicator
-                    (atom
-                      (atom_token))
-                    (number
-                      (integer))))))))))))
+              (scope_directive_resource
+                (predicate_indicator
+                  (atom
+                    (atom_token))
+                  (number
+                    (integer)))))))))))
 
 ================================================================================
 Category with scoped relations
@@ -591,7 +654,9 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
 :- use_module(utils, [helper/1]).
 
 :- synchronized(thread_safe_method/1).
+:- synchronized((thread_safe_method/1, thread_safe_helper/2)).
 :- coinductive(recursive_pred/1).
+:- coinductive((recursive_pred/1, recursive_helper/2)).
 :- op(400, yfx, myop).
 
 :- end_object.
@@ -638,14 +703,13 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
           (meta_non_terminal_directive
             (meta_non_terminal_template_term
               (meta_predicate_template_term
-                (meta_predicate_template_sequence
-                  (meta_predicate_template
-                    (atom
-                      (atom_token))
-                    (meta_predicate_specifiers
-                      (meta_predicate_specifier
-                        (non_negative_integer
-                          (integer)))))))))))
+                (meta_predicate_template
+                  (atom
+                    (atom_token))
+                  (meta_predicate_specifiers
+                    (meta_predicate_specifier
+                      (non_negative_integer
+                        (integer))))))))))
       (object_directive
         (info_entity_directive
           (entity_info_list
@@ -725,7 +789,23 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
         (predicate_directive
           (synchronized_directive
             (synchronized_directive_resource_term
+              (synchronized_directive_resource
+                (predicate_indicator
+                  (atom
+                    (atom_token))
+                  (number
+                    (integer))))))))
+      (object_directive
+        (predicate_directive
+          (synchronized_directive
+            (synchronized_directive_resource_term
               (synchronized_directive_resource_sequence
+                (synchronized_directive_resource
+                  (predicate_indicator
+                    (atom
+                      (atom_token))
+                    (number
+                      (integer))))
                 (synchronized_directive_resource
                   (predicate_indicator
                     (atom
@@ -736,7 +816,21 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
         (predicate_directive
           (coinductive_directive
             (predicate_indicator_term
+              (predicate_indicator
+                (atom
+                  (atom_token))
+                (number
+                  (integer)))))))
+      (object_directive
+        (predicate_directive
+          (coinductive_directive
+            (predicate_indicator_term
               (predicate_indicator_sequence
+                (predicate_indicator
+                  (atom
+                    (atom_token))
+                  (number
+                    (integer)))
                 (predicate_indicator
                   (atom
                     (atom_token))

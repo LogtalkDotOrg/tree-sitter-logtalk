@@ -540,6 +540,7 @@ module.exports = grammar({
 
     scope_directive_resource_term: ($) =>
       choice(
+        $.scope_directive_resource,
         $.scope_directive_resource_sequence,
         $.scope_directive_resource_list,
       ),
@@ -552,22 +553,43 @@ module.exports = grammar({
       ),
 
     scope_directive_resource_sequence: ($) =>
-      seq($.scope_directive_resource, repeat(seq(",", $.scope_directive_resource))),
+      seq(
+        "(",
+        $.scope_directive_resource,
+        repeat(seq(",", $.scope_directive_resource)),
+        ")",
+      ),
 
     scope_directive_resource_list: ($) =>
-      seq("[", $.scope_directive_resource_sequence, "]"),
+      seq(
+        "[",
+        $.scope_directive_resource,
+        repeat(seq(",", $.scope_directive_resource)),
+        "]",
+      ),
 
     predicate_indicator_term: ($) =>
       choice(
+        $.predicate_indicator,
         $.predicate_indicator_sequence,
         $.predicate_indicator_list,
       ),
 
     predicate_indicator_sequence: ($) =>
-      seq($.predicate_indicator, repeat(seq(",", $.predicate_indicator))),
+      seq(
+        "(",
+        $.predicate_indicator,
+        repeat(seq(",", $.predicate_indicator)),
+        ")",
+      ),
 
     predicate_indicator_list: ($) =>
-      seq("[", $.predicate_indicator_sequence, "]"),
+      seq(
+        "[",
+        $.predicate_indicator,
+        repeat(seq(",", $.predicate_indicator)),
+        "]",
+      ),
 
     alias_directive_resource_list: ($) =>
       seq("[", $.alias_directive_resource_sequence, "]"),
@@ -583,6 +605,7 @@ module.exports = grammar({
 
     synchronized_directive_resource_term: ($) =>
       choice(
+        $.synchronized_directive_resource,
         $.synchronized_directive_resource_sequence,
         $.synchronized_directive_resource_list,
       ),
@@ -594,10 +617,20 @@ module.exports = grammar({
       ),
 
     synchronized_directive_resource_sequence: ($) =>
-      seq($.synchronized_directive_resource, repeat(seq(",", $.synchronized_directive_resource))),
+      seq(
+        "(",
+        $.synchronized_directive_resource,
+        repeat(seq(",", $.synchronized_directive_resource)),
+        ")",
+      ),
 
     synchronized_directive_resource_list: ($) =>
-      seq("[", $.synchronized_directive_resource_sequence, "]"),
+      seq(
+        "[",
+        $.synchronized_directive_resource,
+        repeat(seq(",", $.synchronized_directive_resource)),
+        "]",
+      ),
 
     uses_directive_resource_list: ($) =>
       seq("[", $.uses_directive_resource_sequence, "]"),
@@ -629,15 +662,26 @@ module.exports = grammar({
 
     qualified_directive_resource_term: ($) =>
       choice(
+        $.qualified_directive_resource,
         $.qualified_directive_resource_sequence,
         $.qualified_directive_resource_list,
       ),
 
     qualified_directive_resource_sequence: ($) =>
-      seq($.qualified_directive_resource, repeat(seq(",", $.qualified_directive_resource))),
+      seq(
+        "(",
+        $.qualified_directive_resource,
+        repeat(seq(",", $.qualified_directive_resource)),
+        ")",
+      ),
 
     qualified_directive_resource_list: ($) =>
-      seq("[", $.qualified_directive_resource_sequence, "]"),
+      seq(
+        "[",
+        $.qualified_directive_resource,
+        repeat(seq(",", $.qualified_directive_resource)),
+        "]",
+      ),
 
     qualified_directive_resource: ($) =>
       choice(
@@ -659,15 +703,26 @@ module.exports = grammar({
 
     coinductive_predicate_template_term: ($) =>
       choice(
+        $.coinductive_predicate_template,
         $.coinductive_predicate_template_sequence,
         $.coinductive_predicate_template_list,
       ),
 
     coinductive_predicate_template_sequence: ($) =>
-      seq($.coinductive_predicate_template, repeat(seq(",", $.coinductive_predicate_template))),
+      seq(
+        "(",
+        $.coinductive_predicate_template,
+        repeat(seq(",", $.coinductive_predicate_template)),
+        ")",
+      ),
 
     coinductive_predicate_template_list: ($) =>
-      seq("[", $.coinductive_predicate_template_sequence, "]"),
+      seq(
+        "[",
+        $.coinductive_predicate_template,
+        repeat(seq(",", $.coinductive_predicate_template)),
+        "]",
+      ),
 
     coinductive_predicate_template: ($) =>
       seq($.atom, "(", $.coinductive_mode_terms, ")"),
@@ -757,15 +812,10 @@ module.exports = grammar({
 
     meta_predicate_template_term: ($) =>
       choice(
+        $.meta_predicate_template,
         $.meta_predicate_template_sequence,
         $.meta_predicate_template_list,
       ),
-
-    meta_predicate_template_sequence: ($) =>
-      seq($.meta_predicate_template, repeat(seq(",", $.meta_predicate_template))),
-
-    meta_predicate_template_list: ($) =>
-      seq("[", $.meta_predicate_template_sequence, "]"),
 
     meta_predicate_template: ($) =>
       choice(
@@ -773,6 +823,22 @@ module.exports = grammar({
         seq($.category_identifier, "::", $.atom, "(", $.meta_predicate_specifiers, ")"),
         seq($.module_identifier, ":", $.atom, "(", $.meta_predicate_specifiers, ")"),
         seq($.atom, "(", $.meta_predicate_specifiers, ")"),
+      ),
+
+    meta_predicate_template_sequence: ($) =>
+      seq(
+        "(",
+        $.meta_predicate_template,
+        repeat(seq(",", $.meta_predicate_template)),
+        ")",
+      ),
+
+    meta_predicate_template_list: ($) =>
+      seq(
+        "[",
+        $.meta_predicate_template,
+        repeat(seq(",", $.meta_predicate_template)),
+        "]",
       ),
 
     meta_predicate_specifiers: ($) =>
