@@ -53,21 +53,24 @@ const prefixExpression = ($, precedence, operator, nodeType) =>
 const operatorNotation = ($, includeComma = true) => {
   const controlOperators = [
     infixExpression($, 1, "left", ":-", $.binary_operator),
+    infixExpression($, 96, "right", "|", $.binary_operator),
     infixExpression($, 101, "right", ";", $.semicolon),
-    infixExpression($, 151, "right", "->", $.binary_operator),
+    infixExpression($, 151, "right", /->|\*->/, $.binary_operator),
     ...(includeComma ? [infixExpression($, 201, "right", ",", $.comma)] : []),
   ];
   const unaryOperators = [
     prefixExpression($, 1, ":-", $.prefix_operator),
+    prefixExpression($, 1001, "+", $.prefix_operator),
+    prefixExpression($, 1001, "-", $.prefix_operator),
     prefixExpression($, 301, "\\+", $.prefix_operator),
-    prefixExpression($, 1001, "-\\", $.prefix_operator),
+    prefixExpression($, 1001, "\\", $.prefix_operator),
   ];
   const arithmeticOperators = [
-    infixExpression($, 501, "left", /=|\\=|==|\\==|@<|@=<|@>|@>=|=\.\.|is|=:=|=\\=|<|=<|>|>=/, $.binary_operator),
+    infixExpression($, 501, "left", /=|\\=|=\.\.|==|\\==|@<|@=<|@>|@>=|is|=:=|=\\=|<|=<|>|>=/, $.binary_operator),
+    infixExpression($, 601, "right", ":", $.binary_operator),
     infixExpression($, 701, "left", /\+|\-|\/\\|\\\//, $.binary_operator),
-    infixExpression($, 801, "left", /\*|\/|\/\/|rem|mod|>>/, $.binary_operator),
-    infixExpression($, 1001, "left", "**", $.binary_operator),
-    infixExpression($, 1001, "right", "^", $.binary_operator),
+    infixExpression($, 801, "left", /\*|\/|\/\/|rem|mod|div|<<|>>/, $.binary_operator),
+    infixExpression($, 1001, "left", /\*\*|\^/, $.binary_operator),
   ];
 
   return choice(
@@ -1196,10 +1199,10 @@ module.exports = grammar({
       ),
 
     integer: ($) =>
-      /0'[\\]?.|0[bB][01]+|0[oO][0-7]+|0[xX][0-9a-fA-F]+|[0-9]+/,
+      /-?0'[\\]?.|-?0[bB][01]+|-?0[oO][0-7]+|-?0[xX][0-9a-fA-F]+|-?[0-9]+/,
 
     float: ($) =>
-      /[0-9]+\.[0-9]+([eE][+-]?[0-9]+)?/,
+      /-?[0-9]+\.[0-9]+([eE][+-]?[0-9]+)?/,
 
     double_quoted_term: ($) =>
       seq(

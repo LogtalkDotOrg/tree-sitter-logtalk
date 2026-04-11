@@ -43,3 +43,10 @@ char_code_probe(Code) :-
 %              ^^^ number
     Escape is 0'\n.
 %             ^^^^ number
+
+signed_number_probe(Negative, Positive) :-
+    Negative is -13,
+%               ^^^ number
+    Positive is +13.
+%               ^ operator
+%                ^^ number

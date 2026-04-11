@@ -205,6 +205,210 @@ test :- obj::msg(X), Y is X + 1.
     (end)))
 
 ================================================================================
+Standard Prolog operators
+================================================================================
+
+pipe_goal(A, B) :- A | B.
+soft_cut(A, B, C) :- A *-> B ; C.
+qualified_goal :- module:goal.
+division(X, Y, Z) :- Z is X div Y.
+shift(X, Y, Z) :- Z is X << Y.
+prefix_backslash(X) :- \ X.
+power(X, Y, Z, W) :- Z is X ** Y, W is X ^ Y.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clause_term
+    (fact
+      (head
+        (operator_notation
+          (compound_term
+            (atom
+              (atom_token))
+            (arguments
+              (operator_notation
+                (variable_term
+                  (variable))
+                (comma)
+                (variable_term
+                  (variable)))))
+          (binary_operator)
+          (operator_notation
+            (variable_term
+              (variable))
+            (binary_operator)
+            (variable_term
+              (variable))))))
+    (end))
+  (clause_term
+    (fact
+      (head
+        (operator_notation
+          (compound_term
+            (atom
+              (atom_token))
+            (arguments
+              (operator_notation
+                (variable_term
+                  (variable))
+                (comma)
+                (operator_notation
+                  (variable_term
+                    (variable))
+                  (comma)
+                  (variable_term
+                    (variable))))))
+          (binary_operator)
+          (operator_notation
+            (operator_notation
+              (variable_term
+                (variable))
+              (binary_operator)
+              (variable_term
+                (variable)))
+            (semicolon)
+            (variable_term
+              (variable))))))
+    (end))
+  (clause_term
+    (fact
+      (head
+        (operator_notation
+          (atom
+            (atom_token))
+          (binary_operator)
+          (operator_notation
+            (atom
+              (atom_token))
+            (binary_operator)
+            (atom
+              (atom_token))))))
+    (end))
+  (clause_term
+    (fact
+      (head
+        (operator_notation
+          (compound_term
+            (atom
+              (atom_token))
+            (arguments
+              (operator_notation
+                (variable_term
+                  (variable))
+                (comma)
+                (operator_notation
+                  (variable_term
+                    (variable))
+                  (comma)
+                  (variable_term
+                    (variable))))))
+          (binary_operator)
+          (operator_notation
+            (variable_term
+              (variable))
+            (binary_operator)
+            (operator_notation
+              (variable_term
+                (variable))
+              (binary_operator)
+              (variable_term
+                (variable)))))))
+    (end))
+  (clause_term
+    (fact
+      (head
+        (operator_notation
+          (compound_term
+            (atom
+              (atom_token))
+            (arguments
+              (operator_notation
+                (variable_term
+                  (variable))
+                (comma)
+                (operator_notation
+                  (variable_term
+                    (variable))
+                  (comma)
+                  (variable_term
+                    (variable))))))
+          (binary_operator)
+          (operator_notation
+            (variable_term
+              (variable))
+            (binary_operator)
+            (operator_notation
+              (context_switching_call
+                (variable_term
+                  (variable))
+                (variable_term
+                  (variable))))))))
+    (end))
+  (clause_term
+    (fact
+      (head
+        (operator_notation
+          (compound_term
+            (atom
+              (atom_token))
+            (arguments
+              (variable_term
+                (variable))))
+          (binary_operator)
+          (operator_notation
+            (prefix_operator)
+            (variable_term
+              (variable))))))
+    (end))
+  (clause_term
+    (fact
+      (head
+        (operator_notation
+          (compound_term
+            (atom
+              (atom_token))
+            (arguments
+              (operator_notation
+                (variable_term
+                  (variable))
+                (comma)
+                (operator_notation
+                  (variable_term
+                    (variable))
+                  (comma)
+                  (operator_notation
+                    (variable_term
+                      (variable))
+                    (comma)
+                    (variable_term
+                      (variable)))))))
+          (binary_operator)
+          (operator_notation
+            (operator_notation
+              (variable_term
+                (variable))
+              (binary_operator)
+              (operator_notation
+                (variable_term
+                  (variable))
+                (binary_operator)
+                (variable_term
+                  (variable))))
+            (comma)
+            (operator_notation
+              (variable_term
+                (variable))
+              (binary_operator)
+              (operator_notation
+                (variable_term
+                  (variable))
+                (binary_operator)
+                (variable_term
+                  (variable))))))))
+    (end)))
+
+================================================================================
 Message delegation
 ================================================================================
 

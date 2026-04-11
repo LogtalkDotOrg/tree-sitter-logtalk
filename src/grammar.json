@@ -2509,6 +2509,58 @@
               },
               {
                 "type": "PREC_RIGHT",
+                "value": 1001,
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "operator",
+                      "content": {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "STRING",
+                          "value": "+"
+                        },
+                        "named": true,
+                        "value": "prefix_operator"
+                      }
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_term"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "PREC_RIGHT",
+                "value": 1001,
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "operator",
+                      "content": {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "STRING",
+                          "value": "-"
+                        },
+                        "named": true,
+                        "value": "prefix_operator"
+                      }
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_term"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "PREC_RIGHT",
                 "value": 301,
                 "content": {
                   "type": "SEQ",
@@ -2546,7 +2598,7 @@
                         "type": "ALIAS",
                         "content": {
                           "type": "STRING",
-                          "value": "-\\"
+                          "value": "\\"
                         },
                         "named": true,
                         "value": "prefix_operator"
@@ -2577,6 +2629,36 @@
                         "content": {
                           "type": "STRING",
                           "value": ":-"
+                        },
+                        "named": true,
+                        "value": "binary_operator"
+                      }
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_term"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "PREC_RIGHT",
+                "value": 96,
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_term"
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "operator",
+                      "content": {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "STRING",
+                          "value": "|"
                         },
                         "named": true,
                         "value": "binary_operator"
@@ -2635,8 +2717,8 @@
                       "content": {
                         "type": "ALIAS",
                         "content": {
-                          "type": "STRING",
-                          "value": "->"
+                          "type": "PATTERN",
+                          "value": "->|\\*->"
                         },
                         "named": true,
                         "value": "binary_operator"
@@ -2666,7 +2748,37 @@
                         "type": "ALIAS",
                         "content": {
                           "type": "PATTERN",
-                          "value": "=|\\\\=|==|\\\\==|@<|@=<|@>|@>=|=\\.\\.|is|=:=|=\\\\=|<|=<|>|>="
+                          "value": "=|\\\\=|=\\.\\.|==|\\\\==|@<|@=<|@>|@>=|is|=:=|=\\\\=|<|=<|>|>="
+                        },
+                        "named": true,
+                        "value": "binary_operator"
+                      }
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_term"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "PREC_RIGHT",
+                "value": 601,
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_term"
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "operator",
+                      "content": {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "STRING",
+                          "value": ":"
                         },
                         "named": true,
                         "value": "binary_operator"
@@ -2726,7 +2838,7 @@
                         "type": "ALIAS",
                         "content": {
                           "type": "PATTERN",
-                          "value": "\\*|\\/|\\/\\/|rem|mod|>>"
+                          "value": "\\*|\\/|\\/\\/|rem|mod|div|<<|>>"
                         },
                         "named": true,
                         "value": "binary_operator"
@@ -2755,38 +2867,8 @@
                       "content": {
                         "type": "ALIAS",
                         "content": {
-                          "type": "STRING",
-                          "value": "**"
-                        },
-                        "named": true,
-                        "value": "binary_operator"
-                      }
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "_term"
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "PREC_RIGHT",
-                "value": 1001,
-                "content": {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_term"
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "operator",
-                      "content": {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "STRING",
-                          "value": "^"
+                          "type": "PATTERN",
+                          "value": "\\*\\*|\\^"
                         },
                         "named": true,
                         "value": "binary_operator"
@@ -5028,6 +5110,58 @@
         },
         {
           "type": "PREC_RIGHT",
+          "value": 1001,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "+"
+                  },
+                  "named": true,
+                  "value": "prefix_operator"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_term"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": 1001,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "-"
+                  },
+                  "named": true,
+                  "value": "prefix_operator"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_term"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
           "value": 301,
           "content": {
             "type": "SEQ",
@@ -5065,7 +5199,7 @@
                   "type": "ALIAS",
                   "content": {
                     "type": "STRING",
-                    "value": "-\\"
+                    "value": "\\"
                   },
                   "named": true,
                   "value": "prefix_operator"
@@ -5096,6 +5230,36 @@
                   "content": {
                     "type": "STRING",
                     "value": ":-"
+                  },
+                  "named": true,
+                  "value": "binary_operator"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_term"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": 96,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_term"
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "|"
                   },
                   "named": true,
                   "value": "binary_operator"
@@ -5154,8 +5318,8 @@
                 "content": {
                   "type": "ALIAS",
                   "content": {
-                    "type": "STRING",
-                    "value": "->"
+                    "type": "PATTERN",
+                    "value": "->|\\*->"
                   },
                   "named": true,
                   "value": "binary_operator"
@@ -5215,7 +5379,37 @@
                   "type": "ALIAS",
                   "content": {
                     "type": "PATTERN",
-                    "value": "=|\\\\=|==|\\\\==|@<|@=<|@>|@>=|=\\.\\.|is|=:=|=\\\\=|<|=<|>|>="
+                    "value": "=|\\\\=|=\\.\\.|==|\\\\==|@<|@=<|@>|@>=|is|=:=|=\\\\=|<|=<|>|>="
+                  },
+                  "named": true,
+                  "value": "binary_operator"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_term"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": 601,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_term"
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": ":"
                   },
                   "named": true,
                   "value": "binary_operator"
@@ -5275,7 +5469,7 @@
                   "type": "ALIAS",
                   "content": {
                     "type": "PATTERN",
-                    "value": "\\*|\\/|\\/\\/|rem|mod|>>"
+                    "value": "\\*|\\/|\\/\\/|rem|mod|div|<<|>>"
                   },
                   "named": true,
                   "value": "binary_operator"
@@ -5304,38 +5498,8 @@
                 "content": {
                   "type": "ALIAS",
                   "content": {
-                    "type": "STRING",
-                    "value": "**"
-                  },
-                  "named": true,
-                  "value": "binary_operator"
-                }
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_term"
-              }
-            ]
-          }
-        },
-        {
-          "type": "PREC_RIGHT",
-          "value": 1001,
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_term"
-              },
-              {
-                "type": "FIELD",
-                "name": "operator",
-                "content": {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "STRING",
-                    "value": "^"
+                    "type": "PATTERN",
+                    "value": "\\*\\*|\\^"
                   },
                   "named": true,
                   "value": "binary_operator"
@@ -5636,11 +5800,11 @@
     },
     "integer": {
       "type": "PATTERN",
-      "value": "0'[\\\\]?.|0[bB][01]+|0[oO][0-7]+|0[xX][0-9a-fA-F]+|[0-9]+"
+      "value": "-?0'[\\\\]?.|-?0[bB][01]+|-?0[oO][0-7]+|-?0[xX][0-9a-fA-F]+|-?[0-9]+"
     },
     "float": {
       "type": "PATTERN",
-      "value": "[0-9]+\\.[0-9]+([eE][+-]?[0-9]+)?"
+      "value": "-?[0-9]+\\.[0-9]+([eE][+-]?[0-9]+)?"
     },
     "double_quoted_term": {
       "type": "SEQ",
