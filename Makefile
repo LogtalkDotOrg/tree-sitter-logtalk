@@ -1,6 +1,6 @@
 .PHONY: all clean test generate build help
 
-GRAMMAR_DIR := grammars/logtalk
+GRAMMAR_DIR := .
 
 help:
 	@echo "tree-sitter-logtalk build targets:"

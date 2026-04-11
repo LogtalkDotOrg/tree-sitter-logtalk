@@ -15,9 +15,14 @@
   "license": "MIT",
   "gypfile": true,
   "files": [
+    "grammar.js",
+    "grammar.js.minimal",
+    "grammar_minimal.js",
+    "language.json",
     "binding.gyp",
     "bindings/node",
-    "grammars",
+    "queries",
+    "src",
     "bindings.json",
     "tree-sitter.json"
   ],
@@ -34,14 +39,14 @@
     "test": "npm run test:grammar && npm run test:node",
     "test:grammar": "tree-sitter test",
     "test:node": "node bindings/node/binding_test.js",
-    "generate": "tree-sitter generate -o grammars/logtalk/src grammars/logtalk/grammar.js",
+    "generate": "tree-sitter generate",
     "build": "npm run generate",
-    "format": "dprint fmt grammars/logtalk"
+    "format": "dprint fmt grammar.js grammar.js.minimal grammar_minimal.js queries"
   },
   "tree-sitter": [
     {
       "scope": "source.logtalk",
-      "path": "grammars/logtalk",
+      "path": ".",
       "languageId": "logtalk"
     }
   ]

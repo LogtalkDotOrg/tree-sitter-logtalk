@@ -30,17 +30,15 @@ tree-sitter-logtalk/
 │   ├── index.d.ts            # Type declarations for Node consumers
 │   └── index.js              # Node entry point
 ├── binding.gyp                # Native build configuration
-├── grammars/logtalk/
-│   ├── grammar.js              # Main grammar definition
-│   ├── language.json           # Language configuration
-│   ├── queries/
-│   │   ├── highlights.scm      # Syntax highlighting rules
-│   │   ├── folds.scm           # Code folding rules
-│   │   └── indents.scm         # Indentation rules
-│   ├── test/corpus/
-│   │   └── logtalk.txt         # Corpus tests
-│   └── src/                    # Generated parser (created by tree-sitter generate)
+├── grammar.js                  # Main grammar definition
+├── language.json               # Language configuration
+├── queries/
+│   ├── highlights.scm          # Syntax highlighting rules
+│   ├── folds.scm               # Code folding rules
+│   └── indents.scm             # Indentation rules
+├── src/                        # Generated parser (created by tree-sitter generate)
 ├── test/highlight/             # Highlight tests
+├── test/corpus/                # Corpus tests
 ├── package.json                # NPM configuration
 ├── tree-sitter.json            # Tree-sitter configuration
 ├── bindings.json               # Grammar package metadata
@@ -52,6 +50,8 @@ tree-sitter-logtalk/
 This package currently ships the grammar sources, generated parser, queries, Tree-sitter metadata, and Node native bindings for JavaScript consumers.
 
 It does not currently ship a prebuilt WebAssembly artifact.
+
+The repository root is also the grammar root so editors and tools that expect the conventional Tree-sitter layout can compile the parser directly from this repository.
 
 ## Building
 

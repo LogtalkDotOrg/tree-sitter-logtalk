@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+
+# Generated parser
+grammars/*/src/
+grammars/*/parser.c
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+*.log
+defs.txt
+refs.txt
+
+# Temporary files
+tmp/
+temp/
