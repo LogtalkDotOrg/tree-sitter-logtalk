@@ -50,6 +50,39 @@ const prefixExpression = ($, precedence, operator, nodeType) =>
     ),
   );
 
+const operatorNotation = ($, includeComma = true) => {
+  const controlOperators = [
+    infixExpression($, 1, "left", ":-", $.binary_operator),
+    infixExpression($, 101, "right", ";", $.semicolon),
+    infixExpression($, 151, "right", "->", $.binary_operator),
+    ...(includeComma ? [infixExpression($, 201, "right", ",", $.comma)] : []),
+  ];
+  const unaryOperators = [
+    prefixExpression($, 1, ":-", $.prefix_operator),
+    prefixExpression($, 301, "\\+", $.prefix_operator),
+    prefixExpression($, 1001, "-\\", $.prefix_operator),
+  ];
+  const arithmeticOperators = [
+    infixExpression($, 501, "left", /=|\\=|==|\\==|@<|@=<|@>|@>=|=\.\.|is|=:=|=\\=|<|=<|>|>=/, $.binary_operator),
+    infixExpression($, 701, "left", /\+|\-|\/\\|\\\//, $.binary_operator),
+    infixExpression($, 801, "left", /\*|\/|\/\/|rem|mod|>>/, $.binary_operator),
+    infixExpression($, 1001, "left", "**", $.binary_operator),
+    infixExpression($, 1001, "right", "^", $.binary_operator),
+  ];
+
+  return choice(
+    delimited("(", $._term, ")"),
+    $.message_to_self,
+    $.super_call,
+    $.call_in_this,
+    $.message_sending,
+    $.context_switching_call,
+    ...unaryOperators,
+    ...controlOperators,
+    ...arithmeticOperators,
+  );
+};
+
 module.exports = grammar({
   name: "logtalk",
 
@@ -66,6 +99,7 @@ module.exports = grammar({
     [$.object_identifier, $.protocol_identifier, $.category_identifier],
     [$.non_negative_integer, $.number],
     [$.nonvar, $._term],
+    [$.info_entry_value, $.operator_notation],
   ],
 
   rules: {
@@ -498,7 +532,7 @@ module.exports = grammar({
       seq($.entity_info_entry, repeat(seq(",", $.entity_info_entry))),
 
     entity_info_entry: ($) =>
-      seq($.entity_info_item, "is", $.nonvar),
+      seq($.entity_info_item, "is", $.info_entry_value),
 
     entity_info_item: ($) =>
       choice(
@@ -522,7 +556,18 @@ module.exports = grammar({
       seq($.predicate_info_entry, repeat(seq(",", $.predicate_info_entry))),
 
     predicate_info_entry: ($) =>
-      seq($.predicate_info_item, "is", $.nonvar),
+      seq($.predicate_info_item, "is", $.info_entry_value),
+
+    info_entry_value: ($) =>
+      prec(1202,
+        choice(
+          $._atomic_term,
+          operatorNotation($, false),
+          $.compound_term,
+          $._collection_term,
+          $._quoted_term,
+        ),
+      ),
 
     predicate_info_item: ($) =>
       choice(
@@ -1051,38 +1096,7 @@ module.exports = grammar({
 
     _callable: ($) => choice($.compound_term, $.atom),
 
-    operator_notation: ($) => {
-      const controlOperators = [
-        infixExpression($, 1, "left", ":-", $.binary_operator),
-        infixExpression($, 101, "right", ";", $.semicolon),
-        infixExpression($, 151, "right", "->", $.binary_operator),
-        infixExpression($, 201, "right", ",", $.comma),
-      ];
-      const unaryOperators = [
-        prefixExpression($, 1, ":-", $.prefix_operator),
-        prefixExpression($, 301, "\\+", $.prefix_operator),
-        prefixExpression($, 1001, "-\\", $.prefix_operator),
-      ];
-      const arithmeticOperators = [
-        infixExpression($, 501, "left", /=|\\=|==|\\==|@<|@=<|@>|@>=|=\.\.|is|=:=|=\\=|<|=<|>|>=/, $.binary_operator),
-        infixExpression($, 701, "left", /\+|\-|\/\\|\\\//, $.binary_operator),
-        infixExpression($, 801, "left", /\*|\/|\/\/|rem|mod|>>/, $.binary_operator),
-        infixExpression($, 1001, "left", "**", $.binary_operator),
-        infixExpression($, 1001, "right", "^", $.binary_operator),
-      ];
-
-      return choice(
-        delimited("(", $._term, ")"),
-        $.message_to_self,
-        $.super_call,
-        $.call_in_this,
-        $.message_sending,
-        $.context_switching_call,
-        ...unaryOperators,
-        ...controlOperators,
-        ...arithmeticOperators,
-      );
-    },
+    operator_notation: ($) => operatorNotation($),
 
     compound_term: ($) =>
       seq(

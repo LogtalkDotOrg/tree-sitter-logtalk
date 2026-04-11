@@ -27,6 +27,8 @@
 (threaded_directive "threaded" @keyword)
 (info_entity_directive "info" @keyword)
 (info_predicate_directive "info" @keyword)
+(entity_info_item) @property
+(predicate_info_item) @property
 (uses_entity_directive "uses" @keyword)
 (uses_directive "uses" @keyword)
 (use_module_entity_directive "use_module" @keyword)

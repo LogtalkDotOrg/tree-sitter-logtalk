@@ -648,6 +648,7 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
 
 :- info([version is '1.0.0']).
 :- info(method/2, [comment is 'Method description']).
+:- info(method/2, [comment is 'Method description', argnames is ['Arg1', 'Arg2']]).
 
 :- alias(list, [append/3 as list_append/3]).
 :- uses(library, [member/2]).
@@ -716,7 +717,7 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
             (entity_info_sequence
               (entity_info_entry
                 (entity_info_item)
-                (nonvar
+                (info_entry_value
                   (atom
                     (atom_token
                       (quoted_atom)))))))))
@@ -732,10 +733,39 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
               (predicate_info_sequence
                 (predicate_info_entry
                   (predicate_info_item)
-                  (nonvar
+                  (info_entry_value
                     (atom
                       (atom_token
                         (quoted_atom))))))))))
+      (object_directive
+        (predicate_directive
+          (info_predicate_directive
+            (predicate_indicator
+              (atom
+                (atom_token))
+              (number
+                (integer)))
+            (predicate_info_list
+              (predicate_info_sequence
+                (predicate_info_entry
+                  (predicate_info_item)
+                  (info_entry_value
+                    (atom
+                      (atom_token
+                        (quoted_atom)))))
+                (predicate_info_entry
+                  (predicate_info_item)
+                  (info_entry_value
+                    (list
+                      (list_with_elements
+                        (operator_notation
+                          (atom
+                            (atom_token
+                              (quoted_atom)))
+                          (comma)
+                          (atom
+                            (atom_token
+                              (quoted_atom)))))))))))))
       (object_directive
         (predicate_directive
           (alias_directive

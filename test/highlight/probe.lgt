@@ -18,3 +18,12 @@ message_probe :-
 %   ^ operator
     ^^message.
 %   ^ operator
+
+:- object(info_probe).
+    :- info(test/2, [
+        comment is 'A',
+%       ^ property
+        argnames is ['X', 'Y']
+%       ^ property
+    ]).
+:- end_object.
