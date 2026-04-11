@@ -1,0 +1,48 @@
+{
+  "name": "tree-sitter-logtalk",
+  "version": "1.0.0",
+  "description": "Tree-sitter grammar for Logtalk",
+  "main": "bindings/node",
+  "types": "bindings/node/index.d.ts",
+  "keywords": [
+    "logtalk",
+    "prolog",
+    "tree-sitter",
+    "parser",
+    "grammar"
+  ],
+  "author": "Paulo Moura",
+  "license": "MIT",
+  "gypfile": true,
+  "files": [
+    "binding.gyp",
+    "bindings/node",
+    "grammars",
+    "bindings.json",
+    "tree-sitter.json"
+  ],
+  "dependencies": {
+    "node-addon-api": "^8.3.1",
+    "node-gyp-build": "^4.8.4"
+  },
+  "devDependencies": {
+    "dprint": "^0.45.0",
+    "tree-sitter-cli": "^0.26.8"
+  },
+  "scripts": {
+    "install": "node-gyp-build",
+    "test": "npm run test:grammar && npm run test:node",
+    "test:grammar": "tree-sitter test",
+    "test:node": "node bindings/node/binding_test.js",
+    "generate": "tree-sitter generate -o grammars/logtalk/src grammars/logtalk/grammar.js",
+    "build": "npm run generate",
+    "format": "dprint fmt grammars/logtalk"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.logtalk",
+      "path": "grammars/logtalk",
+      "languageId": "logtalk"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "languageId": "logtalk",
+  "displayName": "Logtalk",
+  "scope": "source.logtalk",
+  "fileTypes": ["logtalk", "lgt"],
+  "aliases": ["logtalk"],
+  "firstLineMatch": "^:-\\s*(object|protocol|category)",
+  "foldingStartMarker": "(?x:^\\s*:-\\s*(object|protocol|category|dynamic|multifile))",
+  "foldingEndMarker": "(?x:^\\s*:-\\s*end_(object|protocol|category)\\s*\\.)",
+  "comments": {
+    "lineComment": "%",
+    "blockComment": ["/*", "*/"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["'", "'"],
+    ["\"", "\""],
+    ["/*", "*/"]
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["'", "'"],
+    ["\"", "\""]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*((:-\\s*(object|protocol|category|dynamic|public|protected|private)|\\(|\\[|\\{).*$",
+    "decreaseIndentPattern": "^\\s*(\\)|\\]|\\}|:-\\s*end_(object|protocol|category)).*$"
+  }
+}

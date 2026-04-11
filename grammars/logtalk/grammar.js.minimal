@@ -1,0 +1,187 @@
+/**
+ * Logtalk Grammar for Tree-sitter
+ *
+ * Based on ISO Prolog with Logtalk extensions:
+ * - Message sending: Object::Message
+ * - Message delegation: [Object::Message]
+ * - Super calls: ^^Predicate
+ * - Call in this: @Predicate
+ * - External calls: {Goal}
+ * - Context switching: Object<<Goal
+ *
+ * Reference: https://logtalk.org/manuals/refman/
+ */
+
+module.exports = grammar({
+  name: "logtalk",
+
+  externals: ($) => [
+    $._junk,
+  ],
+
+  extras: ($) => [
+    /\s+/,
+    $.comment,
+    $._junk,
+  ],
+
+  conflicts: ($) => [
+    [$.infix_op, $.prefix_op],
+  ],
+
+  rules: {
+    source_file: ($) =>
+      repeat(choice(
+        $.directive_term,
+        $.clause_term,
+      )),
+
+    // Standard Prolog directives and clauses
+    directive_term: ($) =>
+      seq(
+        ":-",
+        $._term,
+        ".",
+      ),
+
+    clause_term: ($) =>
+      seq(
+        $._clause,
+        ".",
+      ),
+
+    _clause: ($) =>
+      choice(
+        $._term,
+        seq($._term, ":-", $._goal),
+      ),
+
+    _goal: ($) =>
+      choice(
+        $.message_sending,
+        $.message_delegation,
+        $.super_call,
+        $.call_in_this,
+        $.external_call,
+        $.context_switching_call,
+        $._term,
+      ),
+
+    // Logtalk control operators
+    message_sending: ($) =>
+      seq($._term, "::", $._term),
+
+    message_delegation: ($) =>
+      seq("[", $.message_sending, "]"),
+
+    super_call: ($) =>
+      seq("^^", $._term),
+
+    call_in_this: ($) =>
+      seq("@", $._term),
+
+    external_call: ($) =>
+      seq("{", $._term, "}"),
+
+    context_switching_call: ($) =>
+      seq($._term, "<<", $._term),
+
+    // Term hierarchy
+    _term: ($) =>
+      choice(
+        $.atom_name,
+        $.number,
+        $.variable,
+        $.compound,
+        $.list,
+        $.parenthesized,
+      ),
+
+    atom_name: ($) =>
+      choice(
+        /[a-z][a-zA-Z0-9_]*/,
+        /[_][a-zA-Z0-9_]*/,
+        $.quoted_atom,
+      ),
+
+    quoted_atom: ($) =>
+      seq(
+        "'",
+        repeat(choice(
+          /[^'\\]/,
+          /\\./,
+        )),
+        "'",
+      ),
+
+    number: ($) =>
+      /0[bB][01]+|0[oO][0-7]+|0[xX][0-9a-fA-F]+|[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?/,
+
+    variable: ($) =>
+      /[A-Z_][a-zA-Z0-9_]*/,
+
+    compound: ($) =>
+      seq(
+        $.atom_name,
+        "(",
+        optional($.arguments),
+        ")",
+      ),
+
+    arguments: ($) =>
+      seq(
+        $._term,
+        repeat(seq(",", $._term)),
+      ),
+
+    list: ($) =>
+      choice(
+        "[]",
+        seq("[", $.list_elements, "]"),
+      ),
+
+    list_elements: ($) =>
+      choice(
+        seq($._term, repeat(seq(",", $._term))),
+        seq($._term, repeat(seq(",", $._term)), "|", $._term),
+      ),
+
+    parenthesized: ($) =>
+      seq("(", $._term, ")"),
+
+    comment: ($) =>
+      choice(
+        $.line_comment,
+        $.block_comment,
+      ),
+
+    line_comment: ($) =>
+      seq("%", /[^\n]*/),
+
+    block_comment: ($) =>
+      seq(
+        "/*",
+        /[^*]*\*+([^/*][^*]*\*+)*/,
+        "/",
+      ),
+
+    infix_op: ($) =>
+      choice(
+        "=", "\\=", "==", "\\==",
+        "@<", "@=<", "@>", "@>=",
+        "=..", "is",
+        "=:=", "=\\=", "<", "=<", ">", ">=",
+        "+", "-", "*", "//", "/", "mod", "**", "^",
+        "<<", ">>", "/\\", "\\/",
+        ",", ";", "->",
+      ),
+
+    prefix_op: ($) =>
+      choice(
+        "-", "+", "\\", "not",
+      ),
+
+    postfix_op: ($) =>
+      choice("!"),
+  },
+});

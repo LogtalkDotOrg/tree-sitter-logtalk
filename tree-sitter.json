@@ -1,0 +1,26 @@
+{
+  "grammars": [
+    {
+      "name": "logtalk",
+      "camelcase": "Logtalk",
+      "scope": "source.logtalk",
+      "path": "grammars/logtalk",
+      "file-types": [
+        "logtalk",
+        "lgt"
+      ],
+      "highlights": "grammars/logtalk/queries/highlights.scm",
+      "injection-regex": "logtalk"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Logtalk",
+    "authors": [
+      {
+        "name": "Paulo Moura"
+      }
+    ]
+  }
+}
