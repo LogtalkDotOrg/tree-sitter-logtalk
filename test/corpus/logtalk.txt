@@ -379,6 +379,7 @@ Directives
 :- multifile(hook/1).
 :- dynamic((state/1, cache/1)).
 :- meta_predicate(call_with(0, 0)).
+:- meta_predicate(aaa(::, *)).
 :- meta_predicate((foo(0))).
 :- meta_predicate((foo(0), bar(0))).
 
@@ -452,6 +453,17 @@ Directives
                   (meta_predicate_specifier
                     (non_negative_integer
                       (integer)))))))))
+      (object_directive
+        (predicate_directive
+          (meta_predicate_directive
+            (meta_predicate_template_term
+              (meta_predicate_template
+                (atom
+                  (atom_token))
+                (meta_predicate_specifiers
+                  (meta_predicate_specifier
+                    (meta_predicate_closure_specifier))
+                  (meta_predicate_specifier)))))))
       (object_directive
         (predicate_directive
           (meta_predicate_directive

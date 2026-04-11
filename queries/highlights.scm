@@ -54,6 +54,7 @@
 ; Logtalk-specific message operators
 (message_sending "::" @operator)
 (message_to_self "::" @operator)
+(meta_predicate_closure_specifier) @operator
 (super_call "^^" @operator)
 (call_in_this "@" @operator)
 (external_call "{" @punctuation.bracket)

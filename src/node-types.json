@@ -1689,6 +1689,10 @@
       "required": false,
       "types": [
         {
+          "type": "meta_predicate_closure_specifier",
+          "named": true
+        },
+        {
           "type": "non_negative_integer",
           "named": true
         }
@@ -3929,6 +3933,10 @@
   {
     "type": "meta_predicate",
     "named": false
+  },
+  {
+    "type": "meta_predicate_closure_specifier",
+    "named": true
   },
   {
     "type": "mode",

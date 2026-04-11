@@ -27,3 +27,11 @@ message_probe :-
 %       ^ property
     ]).
 :- end_object.
+
+:- object(meta_predicate_probe).
+    :- meta_predicate(aaa(::, *)).
+%                         ^^ operator
+    following_term(Value) :-
+        Value = 1.
+%       ^ variable
+:- end_object.

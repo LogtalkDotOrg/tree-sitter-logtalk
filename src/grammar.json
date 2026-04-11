@@ -4248,8 +4248,8 @@
           "name": "non_negative_integer"
         },
         {
-          "type": "STRING",
-          "value": "::"
+          "type": "SYMBOL",
+          "name": "meta_predicate_closure_specifier"
         },
         {
           "type": "STRING",
@@ -4260,6 +4260,17 @@
           "value": "*"
         }
       ]
+    },
+    "meta_predicate_closure_specifier": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "STRING",
+          "value": "::"
+        }
+      }
     },
     "meta_non_terminal_template_term": {
       "type": "SYMBOL",

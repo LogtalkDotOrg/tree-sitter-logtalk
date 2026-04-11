@@ -892,10 +892,13 @@ module.exports = grammar({
     meta_predicate_specifier: ($) =>
       choice(
         $.non_negative_integer,
-        "::",
+        $.meta_predicate_closure_specifier,
         "^",
         "*",
       ),
+
+    meta_predicate_closure_specifier: (_) =>
+      token(prec(1, "::")),
 
     meta_non_terminal_template_term: ($) =>
       $.meta_predicate_template_term,
