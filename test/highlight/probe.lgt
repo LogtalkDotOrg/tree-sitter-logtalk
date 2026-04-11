@@ -35,3 +35,11 @@ message_probe :-
         Value = 1.
 %       ^ variable
 :- end_object.
+
+char_code_probe(Code) :-
+    Code is 0'A,
+%             ^^^ number
+    Percent is 0'%,
+%              ^^^ number
+    Escape is 0'\n.
+%             ^^^^ number
