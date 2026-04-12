@@ -955,8 +955,8 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
 :- info(method/2, [comment is 'Method description', argnames is ['Arg1', 'Arg2']]).
 
 :- alias(list, [append/3 as list_append/3]).
-:- uses(library, [member/2]).
-:- use_module(utils, [helper/1]).
+:- uses(library, [member/2 as list_member/2]).
+:- use_module(utils, [helper/1 as utils_helper/1]).
 
 :- synchronized(thread_safe_method/1).
 :- synchronized((thread_safe_method/1, thread_safe_helper/2)).
@@ -1100,11 +1100,17 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
             (uses_directive_resource_list
               (uses_directive_resource_sequence
                 (uses_directive_resource
-                  (predicate_indicator
-                    (atom
-                      (atom_token))
-                    (number
-                      (integer)))))))))
+                  (predicate_indicator_alias
+                    (predicate_indicator
+                      (atom
+                        (atom_token))
+                      (number
+                        (integer)))
+                    (predicate_indicator
+                      (atom
+                        (atom_token))
+                      (number
+                        (integer))))))))))
       (object_directive
         (predicate_directive
           (use_module_directive
@@ -1114,11 +1120,17 @@ Additional directives (built_in, threaded, mode, mode_non_terminal, etc.)
             (use_module_directive_resource_list
               (use_module_directive_resource_sequence
                 (use_module_directive_resource
-                  (predicate_indicator
-                    (atom
-                      (atom_token))
-                    (number
-                      (integer)))))))))
+                  (predicate_indicator_alias
+                    (predicate_indicator
+                      (atom
+                        (atom_token))
+                      (number
+                        (integer)))
+                    (predicate_indicator
+                      (atom
+                        (atom_token))
+                      (number
+                        (integer))))))))))
       (object_directive
         (predicate_directive
           (synchronized_directive

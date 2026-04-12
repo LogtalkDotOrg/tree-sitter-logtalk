@@ -3324,6 +3324,14 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "predicate_indicator_alias"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "non_terminal_indicator_alias"
+        },
+        {
+          "type": "SYMBOL",
           "name": "predicate_indicator"
         },
         {
@@ -3385,6 +3393,14 @@
     "use_module_directive_resource": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "predicate_indicator_alias"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "non_terminal_indicator_alias"
+        },
         {
           "type": "SYMBOL",
           "name": "predicate_indicator"

@@ -50,3 +50,9 @@ signed_number_probe(Negative, Positive) :-
     Positive is +13.
 %               ^ operator
 %                ^^ number
+
+:- object(alias_probe).
+    :- uses(queues, [new/1 as new_queue/1]).
+%                     ^^^ constant
+%                              ^^^^^^^^^ constant
+:- end_object.

@@ -3425,11 +3425,19 @@
           "named": true
         },
         {
+          "type": "non_terminal_indicator_alias",
+          "named": true
+        },
+        {
           "type": "operator",
           "named": true
         },
         {
           "type": "predicate_indicator",
+          "named": true
+        },
+        {
+          "type": "predicate_indicator_alias",
           "named": true
         },
         {
@@ -3539,11 +3547,19 @@
           "named": true
         },
         {
+          "type": "non_terminal_indicator_alias",
+          "named": true
+        },
+        {
           "type": "operator",
           "named": true
         },
         {
           "type": "predicate_indicator",
+          "named": true
+        },
+        {
+          "type": "predicate_indicator_alias",
           "named": true
         },
         {

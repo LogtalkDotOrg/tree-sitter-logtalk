@@ -687,6 +687,8 @@ module.exports = grammar({
 
     uses_directive_resource: ($) =>
       choice(
+        $.predicate_indicator_alias,
+        $.non_terminal_indicator_alias,
         $.predicate_indicator,
         $.non_terminal_indicator,
         $.predicate_template_alias,
@@ -701,6 +703,8 @@ module.exports = grammar({
 
     use_module_directive_resource: ($) =>
       choice(
+        $.predicate_indicator_alias,
+        $.non_terminal_indicator_alias,
         $.predicate_indicator,
         $.non_terminal_indicator,
         $.predicate_template_alias,
