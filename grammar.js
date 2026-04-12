@@ -101,7 +101,6 @@ module.exports = grammar({
     [$.object_identifier, $.category_identifier],
     [$.object_identifier, $.protocol_identifier, $.category_identifier],
     [$.non_negative_integer, $.number],
-    [$.nonvar, $._term],
     [$.info_entry_value, $.operator_notation],
   ],
 
@@ -1120,12 +1119,18 @@ module.exports = grammar({
 
     list: ($) =>
       choice(
-        $.empty_list,
         $.list_with_elements,
         $.list_with_tail,
       ),
 
-    empty_list: ($) => "[]",
+      list_or_empty_list: ($) =>
+        choice(
+          $.empty_list,
+          $.list,
+        ),
+
+    empty_list: ($) =>
+      seq("[", "]"),
 
     list_with_elements: ($) =>
       seq(
@@ -1157,6 +1162,7 @@ module.exports = grammar({
         $.atom_token,
         $.operator_atom,
         $.empty_curly_braces,
+        $.empty_list,
       ),
 
     empty_curly_braces: (_) =>

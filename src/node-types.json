@@ -136,6 +136,10 @@
           "named": true
         },
         {
+          "type": "empty_list",
+          "named": true
+        },
+        {
           "type": "operator_atom",
           "named": true
         }
@@ -793,6 +797,11 @@
     "fields": {}
   },
   {
+    "type": "empty_list",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "encoding_directive",
     "named": true,
     "fields": {},
@@ -1412,10 +1421,6 @@
       "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "empty_list",
-          "named": true
-        },
         {
           "type": "list_with_elements",
           "named": true
@@ -3813,10 +3818,6 @@
   {
     "type": "else",
     "named": false
-  },
-  {
-    "type": "empty_list",
-    "named": true
   },
   {
     "type": "encoding",

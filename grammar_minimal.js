@@ -81,9 +81,14 @@ module.exports = grammar({
 
     list: ($) =>
       choice(
-        $.empty_list,
         $.list_with_elements,
       ),
+
+      list_or_empty_list: ($) =>
+        choice(
+          $.empty_list,
+          $.list,
+        ),
 
     empty_list: ($) => "[]",
 
@@ -100,6 +105,7 @@ module.exports = grammar({
         $.atom_token,
         $.quoted_atom,
         $.operator_atom,
+        $.empty_list,
       ),
 
     atom_token: ($) =>

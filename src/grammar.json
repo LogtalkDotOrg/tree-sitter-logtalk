@@ -5577,10 +5577,6 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "empty_list"
-        },
-        {
-          "type": "SYMBOL",
           "name": "list_with_elements"
         },
         {
@@ -5589,9 +5585,31 @@
         }
       ]
     },
+    "list_or_empty_list": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "empty_list"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "list"
+        }
+      ]
+    },
     "empty_list": {
-      "type": "STRING",
-      "value": "[]"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "STRING",
+          "value": "]"
+        }
+      ]
     },
     "list_with_elements": {
       "type": "SEQ",
@@ -5698,6 +5716,10 @@
         {
           "type": "SYMBOL",
           "name": "empty_curly_braces"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "empty_list"
         }
       ]
     },
@@ -5938,10 +5960,6 @@
     [
       "non_negative_integer",
       "number"
-    ],
-    [
-      "nonvar",
-      "_term"
     ],
     [
       "info_entry_value",
