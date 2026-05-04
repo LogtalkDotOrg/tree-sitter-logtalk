@@ -1,7 +1,7 @@
 /**
  * Logtalk Grammar for Tree-sitter
  *
- * Extends ISO Prolog grammar with Logtalk-specific operators and constructs:
+ * Extends ISO Prolog grammar with Logtalk-specific constructs:
  * - Message sending: Object::Message
  * - Message delegation: [Object::Message]
  * - Super calls: ^^Predicate
@@ -9,6 +9,7 @@
  * - External calls: {Goal}
  * - Context switching: Object<<Goal
  * - Entity definitions: object, protocol, category
+ * - Entity and predicate directives
  *
  * Logtalk reference: https://logtalk.org/manuals/refman/
  */

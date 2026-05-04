@@ -1,6 +1,6 @@
 # tree-sitter-logtalk
 
-A Tree-sitter grammar for [Logtalk](https://logtalk.org/), an object-oriented extension of Prolog.
+A Tree-sitter grammar for [Logtalk](https://logtalk.org/), a declarative object-oriented logic programming language that extends and leverages the Prolog language with modern code encapsulation and code reuse mechanisms while also providing improved predicate semantics.
 
 ## Overview
 
